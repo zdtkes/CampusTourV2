@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115 土庫國小校園導覽圖 V2 | Tuku Elementary School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">🏫</span>
+        <span data-i18n="brandTitle">115 土庫國小校園導覽</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#map" data-i18n="navMap">實景互動地圖</a>
+        <a href="#gallery" data-i18n="navGallery">分區實景圖庫</a>
+      </nav>
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="zh">繁中</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="https://drive.google.com/thumbnail?id=1tfhTyJR6iEyB7QqzF-70Arn9qKRySluB&sz=w1600"
+      alt="俯瞰土庫校景"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag" data-i18n="heroTag">📍 115 學年度・空拍俯瞰 × 14 處校園實景導覽</div>
+      <h1 data-i18n="heroTitle">土庫國小互動校園導覽</h1>
+      <p data-i18n="heroDesc">
+        以高空俯瞰校景結合平面資訊位置，將校園細分為 14 個探索點。點選地圖上任一位置，下方圖庫將同步顯示該區照片與導覽影片。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong data-i18n="statZonesStrong">14 處位置</strong>
+          <span data-i18n="statZonesLabel">精細空間導覽</span>
+        </div>
+        <div class="stat-pill">
+          <strong data-i18n="statPhotosStrong">92 張照片</strong>
+          <span data-i18n="statPhotosLabel">校景、壁畫與館室</span>
+        </div>
+        <div class="stat-pill">
+          <strong data-i18n="statVideosStrong">34 部影片</strong>
+          <span data-i18n="statVideosLabel">空拍環景與步行導覽</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#map" class="btn-primary" data-i18n="heroBtnMap">🗺️ 探索校園地圖</a>
+        <a href="#gallery" class="btn-glass" data-i18n="heroBtnGallery">🎬 瀏覽全部影像</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 空拍俯瞰 × 平面位置互動地圖 -->
+    <section id="map" class="container">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="mapTitle">空拍俯瞰 × 平面位置互動地圖</h2>
+          <p data-i18n="mapSubtitle">點擊地圖上的位置標籤，右側預覽與下方實景圖庫將同步切換至該區域。</p>
+        </div>
+        <div class="map-controls">
+          <label class="plan-toggle">
+            <input type="checkbox" id="planOverlayToggle" />
+            <span data-i18n="togglePlanLabel">疊加平面資訊圖對照</span>
+          </label>
+          <label class="plan-toggle">
+            <input type="checkbox" id="adjustPinsToggle" />
+            <span data-i18n="toggleAdjustLabel">拖曳微調位置</span>
+          </label>
+          <button type="button" id="copyPosBtn" class="copy-pos-btn" style="display:none;" data-i18n="copyPosBtn">
+            複製座標
+          </button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-board">
+          <img
+            class="map-bg-img"
+            src="https://drive.google.com/thumbnail?id=1tfhTyJR6iEyB7QqzF-70Arn9qKRySluB&sz=w1600"
+            alt="俯瞰土庫校景"
+          />
+          <img
+            id="planOverlayImg"
+            class="map-plan-overlay"
+            src="https://drive.google.com/thumbnail?id=1VQIKK-8MhGU6GIpI9BK2enqRaYBuSDxY&sz=w1600"
+            alt="校園平面資訊圖疊加"
+          />
+          <div class="map-schematic" id="mapSchematic"></div>
+        </div>
+
+        <aside class="map-sidebar">
+          <div id="zonePreview"></div>
+          <div class="hint-box" data-i18n="mapHint">
+            💡 點擊任一地點標籤後，下方「分區實景與空拍圖庫」會自動同步篩選該位置的所有照片與影片。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 分區實景與空拍圖庫 -->
+    <section id="gallery" class="container">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="galleryTitle">分區實景與空拍圖庫</h2>
+          <p data-i18n="gallerySubtitle">點擊照片可放大檢視；點擊影片可直接線上串流播放。</p>
+        </div>
+        <div class="synced-badge" id="syncedBadge" style="display:none;"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="zone-tabs" id="zoneTabs"></div>
+        <div class="filter-controls">
+          <select id="typeSelect" class="type-select" aria-label="篩選媒體類型">
+            <option value="all" data-i18n="typeAll">全部類型 (照片+影片)</option>
+            <option value="image" data-i18n="typeImage">僅看照片 (92)</option>
+            <option value="video" data-i18n="typeVideo">僅看影片 (34)</option>
+          </select>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="搜尋檔名（如：司令台、壁畫、共讀站）"
+          />
+        </div>
+      </div>
+
+      <div class="results-meta" id="resultsMeta"></div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+  </main>
+
+  <footer data-i18n="footerText">
+    115 土庫國小校園導覽網頁 V2
+  </footer>
+
+  <!-- 燈箱 Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-footer">
+        <span id="modalMeta"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
