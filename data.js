@@ -12,7 +12,7 @@ const LOCATIONS = [
       en: "Main gate panoramas, school emblem, banyan tree, bilingual walls, and gate drone footage.",
       ko: "정문 전경, 학교 로고, 반얀트리, 이중언어 벽면 및 정문 드론 영상입니다."
     },
-    mapPos: { x: 52, y: 78 }
+    mapPos: { x: 70, y: 61.4 }
   },
   {
     id: "shed",
@@ -25,7 +25,7 @@ const LOCATIONS = [
       en: "Student bike shed exterior and surrounding perimeter walkway.",
       ko: "학생 자전거 보관소 외관 및 학교 담장 주변 동선입니다."
     },
-    mapPos: { x: 82, y: 66 }
+    mapPos: { x: 20.1, y: 54.9 }
   },
   {
     id: "playground",
@@ -38,7 +38,7 @@ const LOCATIONS = [
       en: "Playground equipment photos, side views, and aerial flyover clips.",
       ko: "어린이 놀이터 시설 사진, 측면 사진 및 항공 촬영 영상입니다."
     },
-    mapPos: { x: 35, y: 74 }
+    mapPos: { x: 59.3, y: 56.4 }
   },
   {
     id: "track",
@@ -51,7 +51,7 @@ const LOCATIONS = [
       en: "Multi-purpose court, PU running track, stone wall, and aerial field views.",
       ko: "종합 구장, PU 트랙, 트랙 돌담 및 상공에서 내려다본 운동장 모습입니다."
     },
-    mapPos: { x: 52, y: 58 }
+    mapPos: { x: 58.2, y: 44.6 }
   },
   {
     id: "stage",
@@ -64,7 +64,7 @@ const LOCATIONS = [
       en: "Main assembly stage front/panoramic views and outdoor talent performance stage.",
       ko: "조회대 정면 및 파노라마 전경, 야외 재능 발표 무대입니다."
     },
-    mapPos: { x: 52, y: 45 }
+    mapPos: { x: 61, y: 33.4 }
   },
   {
     id: "hall",
@@ -77,7 +77,7 @@ const LOCATIONS = [
       en: "Teaching building overview, central hall calligraphy, indoor trampoline, and sink area.",
       ko: "교학동 전체 전경, 중앙 홀 문구, 실내 트램펄린 및 세면대 공간입니다."
     },
-    mapPos: { x: 46, y: 31 }
+    mapPos: { x: 63.4, y: 23.2 }
   },
   {
     id: "corridor",
@@ -90,7 +90,7 @@ const LOCATIONS = [
       en: "1F–2F east/west corridors, accessible ramp, English corridor, and rainy-day walkthroughs.",
       ko: "1~2층 동·서측 복도, 무장애 통로, 영어 복도 및 우천 시 복도 투어 영상입니다."
     },
-    mapPos: { x: 60, y: 31 }
+    mapPos: { x: 42.8, y: 26.9 }
   },
   {
     id: "murals",
@@ -103,7 +103,7 @@ const LOCATIONS = [
       en: "Classroom murals 1–12, east mural, filial piety art, and left/right stairwell mural videos.",
       ko: "교실 벽화 1~12, 동측 벽화, 효도 조형물 및 좌·우측 계단 벽화 영상입니다."
     },
-    mapPos: { x: 72, y: 31 }
+    mapPos: { x: 73.4, y: 29.9 }
   },
   {
     id: "sdgs",
@@ -116,7 +116,7 @@ const LOCATIONS = [
       en: "SDGs sustainability theme wall and campus stone table resting corner.",
       ko: "SDGs 지속가능발전 테마 벽면 및 교정 돌탁자 쉼터입니다."
     },
-    mapPos: { x: 68, y: 46 }
+    mapPos: { x: 92, y: 37.9 }
   },
   {
     id: "reading",
@@ -129,7 +129,7 @@ const LOCATIONS = [
       en: "Warm and inviting community reading station interior and exterior views.",
       ko: "아늑하고 쾌적한 지역 독서실 내·외부 실사입니다."
     },
-    mapPos: { x: 16, y: 36 }
+    mapPos: { x: 29.3, y: 32.2 }
   },
   {
     id: "agrifood",
@@ -142,7 +142,7 @@ const LOCATIONS = [
       en: "Food & aesthetic hall, agri-food classroom, adjacent lawn, and walking video to water tower.",
       ko: "식육 미학당, 식농 교실, 인접 공터 및 급수탑 연결 도보 영상입니다."
     },
-    mapPos: { x: 82, y: 42 }
+    mapPos: { x: 92.7, y: 23.7 }
   },
   {
     id: "activity",
@@ -155,7 +155,7 @@ const LOCATIONS = [
       en: "Student activity center, Fangchi Hall, and east storage room for taiko drums.",
       ko: "학생 활동 센터, 방칙당 및 동측 창고(태고 동아리 공간)입니다."
     },
-    mapPos: { x: 16, y: 54 }
+    mapPos: { x: 24.7, y: 41 }
   },
   {
     id: "water_west",
@@ -168,7 +168,7 @@ const LOCATIONS = [
       en: "Water tower, east side-gate tower passage, and west campus open grounds.",
       ko: "급수탑, 동측 쪽문 급수탑 통로 및 서측 공터 전경입니다."
     },
-    mapPos: { x: 18, y: 70 }
+    mapPos: { x: 94.5, y: 31.1 }
   },
   {
     id: "aerial",
@@ -181,7 +181,7 @@ const LOCATIONS = [
       en: "Bird's-eye panoramas, day/night campus views, directional drone flights, and campus map.",
       ko: "학교 전체 조감도, 주야간 파노라마, 동서남북 드론 비행 영상 및 캠퍼스 평면도입니다."
     },
-    mapPos: { x: 84, y: 18 }
+    mapPos: { x: 56.2, y: 13.9 }
   }
 ];
 

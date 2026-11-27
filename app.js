@@ -14,46 +14,18 @@ function saveLang(lang) {
   } catch (e) {}
 }
 
-function loadSavedPositions() {
-  try {
-    const raw = localStorage.getItem("campus_tour_v2_positions");
-    if (!raw) return;
-    const saved = JSON.parse(raw);
-    LOCATIONS.forEach((loc) => {
-      if (saved[loc.id] && typeof saved[loc.id].x === "number" && typeof saved[loc.id].y === "number") {
-        loc.mapPos = saved[loc.id];
-      }
-    });
-  } catch (e) {}
-}
-
-function savePositions() {
-  try {
-    const map = {};
-    LOCATIONS.forEach((loc) => {
-      map[loc.id] = loc.mapPos;
-    });
-    localStorage.setItem("campus_tour_v2_positions", JSON.stringify(map));
-  } catch (e) {}
-}
-
-loadSavedPositions();
-
 const state = {
   lang: getSavedLang(),
   activeZone: LOCATIONS[0].id,
   activeType: "all",
   search: "",
-  selectedMapZone: LOCATIONS[0].id,
-  adjustMode: false
+  selectedMapZone: LOCATIONS[0].id
 };
 
 const els = {
   mapSchematic: document.getElementById("mapSchematic"),
   planOverlayToggle: document.getElementById("planOverlayToggle"),
   planOverlayImg: document.getElementById("planOverlayImg"),
-  adjustPinsToggle: document.getElementById("adjustPinsToggle"),
-  copyPosBtn: document.getElementById("copyPosBtn"),
   zonePreview: document.getElementById("zonePreview"),
   syncedBadge: document.getElementById("syncedBadge"),
   zoneTabs: document.getElementById("zoneTabs"),
@@ -123,39 +95,16 @@ function renderMapHotspots() {
 
   LOCATIONS.forEach((loc) => {
     const btn = document.createElement("button");
-    btn.className = `hotspot ${state.selectedMapZone === loc.id ? "active" : ""} ${state.adjustMode ? "dragging-mode" : ""}`;
+    btn.className = `hotspot ${state.selectedMapZone === loc.id ? "active" : ""}`;
     btn.style.left = `${loc.mapPos.x}%`;
     btn.style.top = `${loc.mapPos.y}%`;
     btn.style.setProperty("--zone-color", loc.color);
     btn.type = "button";
     btn.innerHTML = `<span class="hotspot-pulse"></span><span>${loc.icon} ${zText(loc.shortName)}</span>`;
-
-    if (state.adjustMode) {
-      btn.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        btn.setPointerCapture(e.pointerId);
-        const onMove = (ev) => {
-          const rect = els.mapSchematic.getBoundingClientRect();
-          const x = Math.max(3, Math.min(97, Math.round(((ev.clientX - rect.left) / rect.width) * 1000) / 10));
-          const y = Math.max(3, Math.min(97, Math.round(((ev.clientY - rect.top) / rect.height) * 1000) / 10));
-          loc.mapPos = { x, y };
-          btn.style.left = `${x}%`;
-          btn.style.top = `${y}%`;
-        };
-        const onUp = () => {
-          btn.removeEventListener("pointermove", onMove);
-          btn.removeEventListener("pointerup", onUp);
-          savePositions();
-        };
-        btn.addEventListener("pointermove", onMove);
-        btn.addEventListener("pointerup", onUp);
-      });
-    } else {
-      btn.addEventListener("click", () => {
-        // 點擊地圖位置時，同步更新右側預覽與下方圖庫
-        selectLocation(loc.id, false);
-      });
-    }
+    btn.addEventListener("click", () => {
+      // 點擊地圖位置時，同步更新右側預覽與下方圖庫
+      selectLocation(loc.id, false);
+    });
     els.mapSchematic.appendChild(btn);
   });
 }
@@ -333,32 +282,6 @@ function init() {
 
   els.planOverlayToggle?.addEventListener("change", (e) => {
     els.planOverlayImg?.classList.toggle("visible", e.target.checked);
-  });
-
-  els.adjustPinsToggle?.addEventListener("change", (e) => {
-    state.adjustMode = e.target.checked;
-    if (els.copyPosBtn) {
-      els.copyPosBtn.style.display = state.adjustMode ? "inline-flex" : "none";
-    }
-    renderMapHotspots();
-  });
-
-  els.copyPosBtn?.addEventListener("click", async () => {
-    const coords = {};
-    LOCATIONS.forEach((loc) => {
-      coords[loc.id] = loc.mapPos;
-    });
-    const text = JSON.stringify(coords, null, 2);
-    try {
-      await navigator.clipboard.writeText(text);
-      const orig = t().copyPosBtn;
-      els.copyPosBtn.textContent = t().copyPosDone;
-      setTimeout(() => {
-        els.copyPosBtn.textContent = orig;
-      }, 1800);
-    } catch (err) {
-      prompt("複製以下座標 JSON：", text);
-    }
   });
 
   applyTranslations();
