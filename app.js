@@ -100,7 +100,7 @@ function renderMapHotspots() {
     btn.style.top = `${loc.mapPos.y}%`;
     btn.style.setProperty("--zone-color", loc.color);
     btn.type = "button";
-    btn.innerHTML = `<span class="hotspot-pulse"></span><span>${loc.icon} ${zText(loc.shortName)}</span>`;
+    btn.innerHTML = `<span class="hotspot-pulse"></span><span class="hotspot-label">${loc.icon} ${zText(loc.shortName)}</span>`;
     btn.addEventListener("click", () => {
       // 點擊地圖位置時，同步更新右側預覽與下方圖庫
       selectLocation(loc.id, false);
@@ -281,7 +281,9 @@ function init() {
   });
 
   els.planOverlayToggle?.addEventListener("change", (e) => {
-    els.planOverlayImg?.classList.toggle("visible", e.target.checked);
+    const isPlan = e.target.checked;
+    els.planOverlayImg?.classList.toggle("visible", isPlan);
+    els.mapSchematic?.closest(".map-board")?.classList.toggle("plan-mode", isPlan);
   });
 
   applyTranslations();
