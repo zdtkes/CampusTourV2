@@ -59,14 +59,14 @@ const LOCATIONS = [
   },
   {
     id: "stage",
-    name: { zh: "司令台與才藝表演台", en: "Main & Talent Stages", ko: "조회대 및 재능 무대" },
-    shortName: { zh: "司令台", en: "Stages", ko: "조회대" },
+    name: { zh: "司令台", en: "Main Assembly Stage", ko: "조회대" },
+    shortName: { zh: "司令台", en: "Stage", ko: "조회대" },
     icon: "🎤",
     color: "#E65100",
     description: {
-      zh: "司令台正面、全景視角與戶外才藝表演舞台。",
-      en: "Main assembly stage front/panoramic views and outdoor talent performance stage.",
-      ko: "조회대 정면 및 파노라마 전경, 야외 재능 발표 무대입니다."
+      zh: "司令台正面與全景視角實景。",
+      en: "Main assembly stage front and panoramic views.",
+      ko: "조회대 정면 및 파노라마 전경입니다."
     },
     mapPos: { x: 53.9, y: 31.8 },
     planPos: { x: 55.8, y: 36.9 }
@@ -143,14 +143,14 @@ const LOCATIONS = [
   },
   {
     id: "agrifood",
-    name: { zh: "食農教室與食育美學堂", en: "Agri-Food Lab & Aesthetic Hall", ko: "식농 교실 및 식육 미학당" },
+    name: { zh: "食農教室、食育美學堂與才藝表演台", en: "Agri-Food Lab & Talent Stage", ko: "식농 교실·식육 미학당·재능 무대" },
     shortName: { zh: "食農食育", en: "Agri-Food", ko: "식농·식육" },
     icon: "🌱",
     color: "#388E3C",
     description: {
-      zh: "食育美學堂、食農教室、旁側空地與食育教室至水塔步行影片。",
-      en: "Food & aesthetic hall, agri-food classroom, adjacent lawn, and walking video to water tower.",
-      ko: "식육 미학당, 식농 교실, 인접 공터 및 급수탑 연결 도보 영상입니다."
+      zh: "食育美學堂、食農教室、旁側空地、才藝表演台與食育教室至水塔步行影片。",
+      en: "Food & aesthetic hall, agri-food classroom, adjacent lawn, talent stage, and walking video to water tower.",
+      ko: "식육 미학당, 식농 교실, 인접 공터, 재능 무대 및 급수탑 연결 도보 영상입니다."
     },
     mapPos: { x: 83.6, y: 25.9 },
     planPos: { x: 85.5, y: 19.8 }
@@ -171,17 +171,31 @@ const LOCATIONS = [
   },
   {
     id: "water_west",
-    name: { zh: "水塔通道與西側空地", en: "Water Tower & West Grounds", ko: "급수탑 통로 및 서측 공터" },
-    shortName: { zh: "水塔與西側", en: "West & Tower", ko: "급수탑·서측" },
+    name: { zh: "東側水塔與太鼓儲藏室", en: "East Water Tower & Taiko Room", ko: "동측 급수탑 및 태고 보관실" },
+    shortName: { zh: "東側水塔", en: "East Tower", ko: "동측급수탑" },
     icon: "🗼",
     color: "#00695C",
     description: {
-      zh: "水塔、東側側門水塔通道與校園西側空地實景。",
-      en: "Water tower, east side-gate tower passage, and west campus open grounds.",
-      ko: "급수탑, 동측 쪽문 급수탑 통로 및 서측 공터 전경입니다."
+      zh: "東側側門水塔、水塔通道與東側太鼓儲藏室實景。",
+      en: "East side-gate water tower, tower passage, and east taiko drum storage room.",
+      ko: "동측 쪽문 급수탑, 급수탑 통로 및 동측 태고 보관실 전경입니다."
     },
     mapPos: { x: 88.1, y: 33.3 },
     planPos: { x: 88.1, y: 29.7 }
+  },
+  {
+    id: "west",
+    name: { zh: "西側空地", en: "West Open Grounds", ko: "서측 공터" },
+    shortName: { zh: "西側空地", en: "West Grounds", ko: "서측공터" },
+    icon: "🌿",
+    color: "#558B2F",
+    description: {
+      zh: "校園西側空地與活動中心旁綠地實景。",
+      en: "West campus open grounds and green space beside the activity center.",
+      ko: "학교 서측 공터 및 활동 센터 옆 녹지 전경입니다."
+    },
+    mapPos: { x: 24, y: 25.5 },
+    planPos: { x: 16.8, y: 18.4 }
   },
   {
     id: "aerial",
@@ -245,7 +259,6 @@ const MEDIA_ITEMS = [
   { id: "1v8jCcbhCwWl1uBKv9ThRChrKLEap0r6a", name: "司令台正面.jpg", type: "image", zone: "stage", size: "450 KB" },
   { id: "1WLNZtB23gpmzLa4tgy2XmaGuzdAwiKYe", name: "司令台全景1.jpg", type: "image", zone: "stage", size: "710 KB" },
   { id: "1aTYXRCeZINpdBSbiQYoFzt7X06WOg_Vj", name: "司令台全景2.jpg", type: "image", zone: "stage", size: "678 KB" },
-  { id: "1ZpSmzs6kQcslmWYdeNyVEt_dWuLOUD4O", name: "才藝表演台.jpg", type: "image", zone: "stage", size: "1 MB" },
 
   // === 6. 教學大樓與中廊空間 (hall) ===
   { id: "1ljgjtwvL5c39MYb2frPJHErxhwIVzXNK", name: "土庫國小教學大樓 (全).jpg", type: "image", zone: "hall", size: "248 KB" },
@@ -305,22 +318,25 @@ const MEDIA_ITEMS = [
   { id: "1iFPtFqWWiczWdindqZVR8LeUpeL3ZqOB", name: "食育美學堂.jpg", type: "image", zone: "agrifood", size: "414 KB" },
   { id: "1EBYqZGkLJibttIX1-Ont41ufI8ndETHW", name: "土庫國小食農教室.JPG", type: "image", zone: "agrifood", size: "3.6 MB" },
   { id: "1bJNbuLWGgP9AnKnD5VrPB-_f1UyTLerf", name: "土庫國小食農教室旁空地.JPG", type: "image", zone: "agrifood", size: "1.7 MB" },
+  { id: "1ZpSmzs6kQcslmWYdeNyVEt_dWuLOUD4O", name: "才藝表演台.jpg", type: "image", zone: "agrifood", size: "1 MB" },
   { id: "1MGGmEEFJCKNfGEWrEGeCP0aIFylMJxpM", name: "土庫國小食育教室到水塔.MOV", type: "video", zone: "agrifood", size: "318.2 MB" },
 
-  // === 12. 活動中心、芳敕堂與太鼓室 (activity) ===
+  // === 12. 活動中心與芳敕堂 (activity) ===
   { id: "1mHzaqLqko2cS5wFXkapllqC7RlMqncVT", name: "芳敕堂.jpg", type: "image", zone: "activity", size: "602 KB" },
   { id: "1wHKfMHKp-rbA-1b-n0ypluTdmH_m_aFM", name: "活動中心01.jpg", type: "image", zone: "activity", size: "884 KB" },
   { id: "1OeLZFRyjzwlIjq8uzX9TZCuGkw7c3D6K", name: "活動中心02.jpg", type: "image", zone: "activity", size: "867 KB" },
-  { id: "1cL-i93LWfOhmUvtszYDD8bNnCc7DBdUP", name: "土庫國小東側儲藏室(太鼓).JPG", type: "image", zone: "activity", size: "2.8 MB" },
 
-  // === 13. 水塔通道與西側空地 (water_west) ===
+  // === 13. 東側水塔與太鼓儲藏室 (water_west) ===
+  { id: "1cL-i93LWfOhmUvtszYDD8bNnCc7DBdUP", name: "土庫國小東側儲藏室(太鼓).JPG", type: "image", zone: "water_west", size: "2.8 MB" },
   { id: "1hMoV_S7rEoDR3Lj6JkGHTWKnlwSQNfcx", name: "水塔.jpg", type: "image", zone: "water_west", size: "576 KB" },
   { id: "1gzsRqXdpuS2yGl_nb7kRkAltOdK0cZWS", name: "東側側門水塔.JPG", type: "image", zone: "water_west", size: "2.3 MB" },
   { id: "14h_RMvoJtz3VrD689fJw0yG49gpQ7rut", name: "東側側門水塔通道.JPG", type: "image", zone: "water_west", size: "3.5 MB" },
-  { id: "1s6FrhVo_FVMy6KM-OfvhVuPhJxb6ppUw", name: "土庫國小西側空地.JPG", type: "image", zone: "water_west", size: "3.3 MB" },
-  { id: "1AgfKF1oeqGq0MElvftmRS__M3ms7lBC6", name: "土庫國小西側空地01.JPG", type: "image", zone: "water_west", size: "3.7 MB" },
-  { id: "1GcHYEypFQyX4I27mPRvIAyIUs6wuyA0b", name: "土庫國小西側空地俺.JPG", type: "image", zone: "water_west", size: "3.4 MB" },
-  { id: "1--WnWqVnyNuPcUNi1az-3mtDT4dbMio6", name: "土庫國小西側空地案.JPG", type: "image", zone: "water_west", size: "3.5 MB" },
+
+  // === 14. 西側空地 (west) ===
+  { id: "1s6FrhVo_FVMy6KM-OfvhVuPhJxb6ppUw", name: "土庫國小西側空地.JPG", type: "image", zone: "west", size: "3.3 MB" },
+  { id: "1AgfKF1oeqGq0MElvftmRS__M3ms7lBC6", name: "土庫國小西側空地01.JPG", type: "image", zone: "west", size: "3.7 MB" },
+  { id: "1GcHYEypFQyX4I27mPRvIAyIUs6wuyA0b", name: "土庫國小西側空地俺.JPG", type: "image", zone: "west", size: "3.4 MB" },
+  { id: "1--WnWqVnyNuPcUNi1az-3mtDT4dbMio6", name: "土庫國小西側空地案.JPG", type: "image", zone: "west", size: "3.5 MB" },
 
   // === 14. 全區空拍與日夜環景 (aerial) ===
   { id: "1tfhTyJR6iEyB7QqzF-70Arn9qKRySluB", name: "俯瞰土庫校景.JPG", type: "image", zone: "aerial", size: "25.1 MB" },
