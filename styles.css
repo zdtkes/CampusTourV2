@@ -340,7 +340,10 @@ a {
 }
 
 .map-board.plan-mode .map-bg-img {
+  position: absolute;
+  inset: 0;
   opacity: 0;
+  pointer-events: none;
 }
 
 .map-plan-overlay {
@@ -356,6 +359,10 @@ a {
 }
 
 .map-plan-overlay.visible {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
   opacity: 1;
 }
 
@@ -365,61 +372,83 @@ a {
   z-index: 2;
 }
 
-.hotspot.dragging-mode {
-  cursor: grab;
-  border-style: dashed;
-}
-
-.hotspot.dragging-mode:active {
-  cursor: grabbing;
+@keyframes glowDotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 108, 0, 0.75), 0 0 8px rgba(239, 108, 0, 0.8);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(239, 108, 0, 0), 0 0 14px rgba(239, 108, 0, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 108, 0, 0), 0 0 8px rgba(239, 108, 0, 0.8);
+  }
 }
 
 .hotspot {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.85);
-  border: 2px solid var(--zone-color, var(--primary));
-  border-radius: 999px;
-  padding: 0.26rem 0.62rem;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border-radius: 50%;
+  background: #ef6c00;
+  border: 2px solid #fff;
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  justify-content: center;
   cursor: pointer;
-  opacity: 0.42;
-  transition: opacity 0.2s ease, transform 0.18s, background 0.18s, color 0.18s, box-shadow 0.18s;
-  white-space: nowrap;
-}
-
-.hotspot.active {
-  opacity: 0.88;
-  background: var(--zone-color, var(--primary));
-  color: #fff;
-  z-index: 4;
-}
-
-.hotspot:hover,
-.hotspot.dragging-mode {
-  opacity: 1;
-  background: var(--zone-color, var(--primary));
-  color: #fff;
-  transform: translate(-50%, -50%) scale(1.08);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
-  z-index: 10;
+  opacity: 0.9;
+  animation: glowDotPulse 2s infinite;
+  transition: opacity 0.2s ease, transform 0.18s ease, background 0.18s ease;
+  z-index: 3;
 }
 
 .hotspot-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--zone-color, var(--primary));
+  display: none;
 }
 
-.hotspot.active .hotspot-pulse,
-.hotspot:hover .hotspot-pulse {
-  background: #fff;
+.hotspot-label {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ef6c00;
+  color: #fff;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  border: 1.5px solid #fff;
+  pointer-events: none;
+}
+
+.hotspot.active {
+  opacity: 1;
+  background: #ef6c00;
+  transform: translate(-50%, -50%) scale(1.22);
+  z-index: 6;
+}
+
+.hotspot.active .hotspot-label {
+  display: inline-block;
+  background: #ef6c00;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  opacity: 1;
+  background: #ef6c00;
+  transform: translate(-50%, -50%) scale(1.25);
+  z-index: 12;
+}
+
+.hotspot:hover .hotspot-label,
+.hotspot:focus-visible .hotspot-label {
+  display: inline-block;
+  background: #ef6c00;
 }
 
 .map-sidebar {
@@ -761,68 +790,5 @@ footer {
   }
   .nav-links {
     display: none;
-  }
-}
-
-@keyframes glowDotPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.85), 0 0 10px var(--zone-color, var(--primary));
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0), 0 0 14px var(--zone-color, var(--primary));
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 0 10px var(--zone-color, var(--primary));
-  }
-}
-
-/* 手機直式：定位點改為發光圓點，移過/點擊才顯示文字標籤；橫式維持原樣 */
-@media (max-width: 768px) and (orientation: portrait) {
-  .hotspot {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    border-radius: 50%;
-    background: var(--zone-color, var(--primary));
-    border: 2px solid #fff;
-    opacity: 0.92;
-    justify-content: center;
-    animation: glowDotPulse 2s infinite;
-  }
-
-  .hotspot-pulse {
-    display: none;
-  }
-
-  .hotspot-label {
-    display: none;
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--zone-color, var(--primary));
-    color: #fff;
-    padding: 0.24rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-    border: 1.5px solid #fff;
-    pointer-events: none;
-  }
-
-  .hotspot:hover,
-  .hotspot:focus-visible,
-  .hotspot.active {
-    transform: translate(-50%, -50%) scale(1.22);
-    opacity: 1;
-    z-index: 12;
-  }
-
-  .hotspot:hover .hotspot-label,
-  .hotspot:focus-visible .hotspot-label,
-  .hotspot.active .hotspot-label {
-    display: inline-block;
   }
 }

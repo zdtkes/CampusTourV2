@@ -19,7 +19,8 @@ const state = {
   activeZone: LOCATIONS[0].id,
   activeType: "all",
   search: "",
-  selectedMapZone: LOCATIONS[0].id
+  selectedMapZone: LOCATIONS[0].id,
+  planMode: false
 };
 
 const els = {
@@ -94,10 +95,11 @@ function renderMapHotspots() {
   existing.forEach((node) => node.remove());
 
   LOCATIONS.forEach((loc) => {
+    const pos = state.planMode && loc.planPos ? loc.planPos : loc.mapPos;
     const btn = document.createElement("button");
     btn.className = `hotspot ${state.selectedMapZone === loc.id ? "active" : ""}`;
-    btn.style.left = `${loc.mapPos.x}%`;
-    btn.style.top = `${loc.mapPos.y}%`;
+    btn.style.left = `${pos.x}%`;
+    btn.style.top = `${pos.y}%`;
     btn.style.setProperty("--zone-color", loc.color);
     btn.type = "button";
     btn.innerHTML = `<span class="hotspot-pulse"></span><span class="hotspot-label">${loc.icon} ${zText(loc.shortName)}</span>`;
@@ -282,8 +284,10 @@ function init() {
 
   els.planOverlayToggle?.addEventListener("change", (e) => {
     const isPlan = e.target.checked;
+    state.planMode = isPlan;
     els.planOverlayImg?.classList.toggle("visible", isPlan);
     els.mapSchematic?.closest(".map-board")?.classList.toggle("plan-mode", isPlan);
+    renderMapHotspots();
   });
 
   applyTranslations();
